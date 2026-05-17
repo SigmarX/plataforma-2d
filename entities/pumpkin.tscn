@@ -1,0 +1,88 @@
+[gd_scene load_steps=11 format=3 uid="uid://b43lb06y8a1y8"]
+
+[ext_resource type="Script" uid="uid://d3lknv02uldvi" path="res://scripst/pumpkin.gd" id="1_nwd3r"]
+[ext_resource type="Texture2D" uid="uid://dbxqxn2yahv1p" path="res://sprites/4 - Robo Pumpkin/Hurt (16 x 16).png" id="2_hxsjp"]
+[ext_resource type="Texture2D" uid="uid://dd0smfs1kheu5" path="res://sprites/4 - Robo Pumpkin/Walking (16 x 16).png" id="3_gn88k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pl81e"]
+atlas = ExtResource("2_hxsjp")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bo6wu"]
+atlas = ExtResource("3_gn88k")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_axy5a"]
+atlas = ExtResource("3_gn88k")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nwd3r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pl81e")
+}],
+"loop": false,
+"name": &"dead",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bo6wu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_axy5a")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hxsjp"]
+radius = 6.3245554
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nwd3r"]
+size = Vector2(8, 11)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hxsjp"]
+size = Vector2(4, 3)
+
+[node name="Pumpkin" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_nwd3r")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_nwd3r")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_hxsjp")
+
+[node name="Hitbox" type="Area2D" parent="." groups=["Enemies"]]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_nwd3r")
+debug_color = Color(0.9529412, 0.1254902, 0.050980393, 0.41960785)
+
+[node name="SpikeHitbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpikeHitbox"]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_hxsjp")
+debug_color = Color(0.9411765, 0.19607843, 0.06666667, 0.41960785)
+
+[node name="WallDetector" type="RayCast2D" parent="."]
+position = Vector2(0, 6)
+target_position = Vector2(-8, 0)
+
+[node name="GroundDetector" type="RayCast2D" parent="."]
+position = Vector2(-8, -1)
+target_position = Vector2(0, 13)
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

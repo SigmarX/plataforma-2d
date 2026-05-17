@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://dp5o2vobgfolb"]
+
+[ext_resource type="Script" uid="uid://b62plgx4ltcyd" path="res://scripst/hud.gd" id="1_nhrkl"]
+[ext_resource type="Texture2D" uid="uid://bxyu0431hulcc" path="res://sprites/5 - HUD/hud_heartFull.png" id="2_npr4g"]
+[ext_resource type="Texture2D" uid="uid://tcs0snaicnat" path="res://sprites/5 - HUD/hud_heartHalf.png" id="3_jqn4v"]
+[ext_resource type="Texture2D" uid="uid://dwsxuod2dwtcw" path="res://sprites/5 - HUD/hud_heartEmpty.png" id="4_fpuge"]
+
+[node name="Hud" type="CanvasLayer" groups=["Hud"]]
+script = ExtResource("1_nhrkl")
+texture_half = ExtResource("3_jqn4v")
+texture_empty = ExtResource("4_fpuge")
+
+[node name="FullHeart" type="TextureRect" parent="."]
+offset_right = 20.0
+offset_bottom = 20.0
+texture = ExtResource("2_npr4g")
+expand_mode = 1
+
+[node name="HalfHeart" type="TextureRect" parent="."]
+offset_right = 20.0
+offset_bottom = 20.0
+texture = ExtResource("3_jqn4v")
+expand_mode = 1
+
+[node name="EmptyHeart" type="TextureRect" parent="."]
+offset_right = 20.0
+offset_bottom = 20.0
+texture = ExtResource("4_fpuge")
+expand_mode = 1
